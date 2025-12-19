@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Informatika</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      /* PREMIUM FEMININE PALETTE */
+      --primary: linear-gradient(135deg, #ec4899, #f472b6, #f9a8d4);
+      --accent: #f472b6;
+      --dark: #0f0a14;
+      --card: #1a1024;
+      --light: #fce7f3;
+      --shadow-soft: 0 12px 35px rgba(236,72,153,.25);
+      --shadow-strong: 0 30px 90px rgba(236,72,153,.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2a123f, #0f0a14 65%);
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26,16,36,.7);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-soft);
+      z-index: 999;
+    }
+
+    nav h2 {
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav a { color: var(--light); text-decoration: none; transition: .3s; font-weight: 500; }
+    nav a:hover { color: #f9a8d4; }
+
+    /* HERO */
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 10%;
+    }
+
+    header h1 {
+      font-size: 4.2rem;
+      font-weight: 700;
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 15px 50px rgba(236,72,153,.55);
+    }
+
+    header p {
+      margin-top: 20px;
+      font-size: 1.25rem;
+      color: var(--light);
+      opacity: .9;
+    }
+
+    .btn {
+      margin-top: 45px;
+      padding: 16px 40px;
+      border-radius: 45px;
+      background: var(--primary);
+      color: #3b0825;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: var(--shadow-strong);
+      transition: .4s;
+    }
+
+    .btn:hover {
+      transform: translateY(-8px) scale(1.08);
+      box-shadow: 0 40px 120px rgba(249,168,212,.6);
+    }
+
+    section { padding: 120px 10%; }
+
+    .title {
+      text-align: center;
+      font-size: 2.7rem;
+      margin-bottom: 75px;
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      color: var(--light);
+      line-height: 2;
+      font-size: 1.05rem;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+    }
+
+    .skill-box {
+      background: linear-gradient(145deg, #1a1024, #221133);
+      padding: 38px 26px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), var(--shadow-soft);
+      transition: .4s;
+    }
+
+    .skill-box i {
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+      color: #f9a8d4;
+      text-shadow: 0 10px 35px rgba(249,168,212,.6);
+    }
+
+    .skill-box:hover {
+      transform: translateY(-16px) scale(1.08);
+      box-shadow: var(--shadow-strong);
+    }
+
+    /* PROJECTS & CERTIFICATES */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 45px;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, #1a1024, #221133);
+      border-radius: 32px;
+      padding: 38px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), var(--shadow-soft);
+      transition: .4s;
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+      color: #f9a8d4;
+    }
+
+    .project-card:hover {
+      transform: translateY(-18px) scale(1.07);
+      box-shadow: var(--shadow-strong);
+    }
+
+    /* CONTACT */
+    .contact {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact a {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1a1024, #221133);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9a8d4;
+      font-size: 1.8rem;
+      box-shadow: var(--shadow-soft);
+      transition: .4s;
+    }
+
+    .contact a:hover {
+      transform: translateY(-14px) scale(1.18);
+      box-shadow: 0 35px 100px rgba(249,168,212,.65);
+    }
+
+    footer {
+      padding: 55px;
+      text-align: center;
+      color: #fbcfe8;
+      border-top: 1px solid rgba(249,168,212,.25);
+      letter-spacing: .5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h2>Portfolio</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="toggle" onclick="toggleMode()"><i class="fas fa-moon"></i></div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home">
+    <div data-aos="zoom-in">
+      <h1>Hi, I'm <span>Arika</span></h1>
+      <p>Lulusan Informatika • Web Developer • Data Enthusiast</p>
+      <a href="#projects" class="btn">View Projects</a>
+    </div>
+  </header>
+
+  <!-- TYPING EFFECT -->
+  <script>
+    const roles = ["Web Developer", "Informatics Graduate", "System Analyst", "Data Enthusiast"];
+    let i = 0, j = 0, current = "", isDeleting = false;
+    const roleEl = document.createElement('span');
+    roleEl.style.display = 'block';
+    roleEl.style.marginTop = '15px';
+    roleEl.style.fontSize = '1.25rem';
+    roleEl.style.color = '#fbcfe8';
+    document.querySelector('header div').appendChild(roleEl);
+
+    function typeEffect() {
+      if (i < roles.length) {
+        if (!isDeleting && j <= roles[i].length) {
+          current = roles[i].substring(0, j++);
+        } else if (isDeleting && j >= 0) {
+          current = roles[i].substring(0, j--);
+        }
+        roleEl.textContent = current;
+        if (j === roles[i].length) isDeleting = true;
+        if (isDeleting && j === 0) { isDeleting = false; i++; }
+      } else {
+        i = 0;
+      }
+      setTimeout(typeEffect, isDeleting ? 70 : 120);
+    }
+    typeEffect();
+  </script>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="title" data-aos="fade-up">About Me</h2>
+    <p class="about" data-aos="fade-up" data-aos-delay="200">
+      Saya adalah lulusan Informatika yang berfokus pada pengembangan web modern,
+      sistem basis data, dan analisis data. Terbiasa membangun aplikasi dengan
+      tampilan profesional, performa optimal, serta logika sistem yang rapi.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="title" data-aos="fade-up">Skills</h2>
+    <div class="skills">
+      <div class="skill-box" data-aos="flip-left"><i class="fab fa-html5"></i><p>HTML</p></div>
+      <div class="skill-box" data-aos="flip-left" data-aos-delay="100"><i class="fab fa-css3-alt"></i><p>CSS</p></div>
+      <div class="skill-box" data-aos="flip-left" data-aos-delay="200"><i class="fab fa-js"></i><p>JavaScript</p></div>
+      <div class="skill-box" data-aos="flip-left" data-aos-delay="300"><i class="fab fa-php"></i><p>PHP</p></div>
+      <div class="skill-box" data-aos="flip-left" data-aos-delay="400"><i class="fas fa-database"></i><p>MySQL</p></div>
+      <div class="skill-box" data-aos="flip-left" data-aos-delay="500"><i class="fab fa-git-alt"></i><p>Git</p></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="title" data-aos="fade-up">Projects</h2>
+    <div class="projects">
+      <div class="project-card" data-aos="fade-right">
+        <h3>Sistem Informasi</h3>
+        <p>Aplikasi web berbasis PHP & MySQL untuk pengelolaan data dan laporan.</p>
+      </div>
+      <div class="project-card" data-aos="fade-left">
+        <h3>Analisis Data</h3>
+        <p>Pengolahan dan visualisasi data untuk mendukung pengambilan keputusan.</p>
+      </div>
+    </div>
+  </section>
+
+ <!-- CONTACT -->
+<section id="contact">
+    <h2 class="title" data-aos="fade-up">Contact</h2>
+  
+    <div class="contact" data-aos="zoom-in">
+  
+      <!-- WhatsApp -->
+      <a href="https://wa.me/081938634434"
+         target="_blank"
+         aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+  
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/arika-nindayu-saputri-a9736638a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+         target="_blank"
+         aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+  
+      <!-- Gmail -->
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=nindayuuarika@gmail.com"
+target="_blank"
+aria-label="Email">
+<i class="fas fa-envelope"></i>
+</a>
+
+  
+    </div>
+  </section>
+  
+
+  <!-- CERTIFICATE -->
+  <section id="certificates">
+    <h2 class="title">Certificates</h2>
+  
+    <div class="projects" style="justify-content:center">
+      <div class="project-card" onclick="openCert()">
+        <h3>Professional Certificates</h3>
+        <p>Kumpulan sertifikat pelatihan & keahlian</p>
+        <span style="color:#f9a8d4;font-weight:600;">
+          View All Certificates (PDF)
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div id="certModal" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);
+  z-index:2000;
+  justify-content:center;
+  align-items:center;
+">
+
+  <div style="
+    background:#1a1024;
+    padding:40px;
+    border-radius:30px;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 40px 120px rgba(236,72,153,.5);
+  ">
+
+    <h3 style="margin-bottom:20px;color:#f9a8d4">
+      Certificate List
+    </h3>
+
+    <ul style="list-style:none;line-height:2">
+      <li><a href="certificates/sertifikat1.pdf" target="_blank">📄 Certificate 1</a></li>
+      <li><a href="certificates/sertifikat2.pdf" target="_blank">📄 Certificate 2</a></li>
+      <li><a href="certificates/sertifikat3.pdf" target="_blank">📄 Certificate 3</a></li>
+      <li><a href="certificates/sertifikat4.pdf" target="_blank">📄 Certificate 4</a></li>
+      <li><a href="certificates/sertifikat5.pdf" target="_blank">📄 Certificate 5</a></li>
+      <li><a href="certificates/sertifikat6.pdf" target="_blank">📄 Certificate 6</a></li>
+      <li><a href="certificates/sertifikat7.pdf" target="_blank">📄 Certificate 7</a></li>
+      <li><a href="certificates/sertifikat8.pdf" target="_blank">📄 Certificate 8</a></li>
+      <li><a href="certificates/sertifikat9.pdf" target="_blank">📄 Certificate 9</a></li>
+      <li><a href="certificates/sertifikat10.pdf" target="_blank">📄 Certificate 10</a></li>
+    </ul>
+
+    <button onclick="closeCert()" class="btn" style="margin-top:20px">
+      Close
+    </button>
+  </div>
+</div>
+<script>
+    function openCert() {
+      document.getElementById('certModal').style.display = 'flex';
+    }
+    function closeCert() {
+      document.getElementById('certModal').style.display = 'none';
+    }
+  </script>
+  
+
+<!-- CV & RESUME -->
+<section id="cv-resume">
+    <h2 class="title" data-aos="fade-up">CV & Resume</h2>
+  
+    <div class="projects" style="justify-content:center">
+  
+      <!-- CV -->
+      <a href="./cv.pdf"
+         target="_blank"
+         rel="noopener"
+         class="project-card"
+         data-aos="zoom-in">
+  
+        <h3>Curriculum Vitae</h3>
+        <p>Detail lengkap pendidikan, pengalaman, dan keahlian.</p>
+  
+        <span style="
+          color:#f9a8d4;
+          font-weight:600;
+          display:flex;
+          align-items:center;
+          gap:8px;
+        ">
+          <i class="fas fa-file-pdf"></i>
+          View CV (PDF)
+        </span>
+      </a>
+  
+      <!-- Resume -->
+      <a href="./resume.pdf"
+         target="_blank"
+         rel="noopener"
+         class="project-card"
+         data-aos="zoom-in"
+         data-aos-delay="150">
+  
+        <h3>Professional Resume</h3>
+        <p>Ringkasan singkat dan fokus pada posisi yang dilamar.</p>
+  
+        <span style="
+          color:#f9a8d4;
+          font-weight:600;
+          display:flex;
+          align-items:center;
+          gap:8px;
+        ">
+          <i class="fas fa-file-pdf"></i>
+          View Resume (PDF)
+        </span>
+      </a>
+  
+    </div>
+  </section>
+  
+
+  <footer>
+    <p>© 2025 Arika | Informatika</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    function toggleMode() {
+      document.body.classList.toggle('light');
+    }
+  </script>
+
+</body>
+</html>
